@@ -19,7 +19,7 @@ import com.fincontrol.service.UsuarioService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/User")
+@RequestMapping("/user")
 public class UserController {
     private final UsuarioService usuarioService;
 
@@ -37,7 +37,7 @@ public class UserController {
          Long idUsuario = Long.parseLong(authentication.getName());
          return ResponseEntity.ok().body(usuarioService.atualizarTelefone(idUsuario, id, dto));
     }
-    
+    //colocar verificação antes de tirar o cell
     @DeleteMapping("/telefones/{id}")
     public ResponseEntity<Void> deletarNumeroTelefone(Authentication authentication, @PathVariable Long id){
         Long idUsuario = Long.parseLong(authentication.getName());

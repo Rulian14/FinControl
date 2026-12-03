@@ -43,6 +43,9 @@ public class Usuario {
     private List<Receita> receitas;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Meta> metas;
+
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TelefoneUsuario> telefones;
 
     public Usuario(String nome, String email, String senhaHash, LocalDateTime dataCriacao) {

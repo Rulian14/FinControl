@@ -10,9 +10,9 @@ import com.fincontrol.model.Meta;
 
 @Repository
 public interface MetaRepository extends JpaRepository<Meta, Long>{
-    List<Meta> findByIdUsuario(Long idUsuario);
+    List<Meta> findByUsuario_Id(Long idUsuario);
 
-    boolean existsByIdAndIdUsuario(Long id, Long idUsuario);
+    boolean existsByIdAndUsuario_Id(Long id, Long idUsuario);
 
-    Optional<Meta> findByIdAndIdUsuario(Long id, Long idUsuario);
+    Optional<Meta> findByIdAndUsuario_Id(Long id, Long usuarioId);
 }

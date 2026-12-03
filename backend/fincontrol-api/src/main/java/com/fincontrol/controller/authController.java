@@ -40,6 +40,6 @@ public class AuthController {
     @GetMapping("/me")
     public ResponseEntity<UserResponseDTO> obterUsuarioLogado(Authentication authentication){
         Long idUsuario = Long.parseLong(authentication.getName());
-        return ResponseEntity.status(200).body(authservice.obterUsuarioPorToken(idUsuario));
+        return ResponseEntity.status(200).body(authservice.obterUsuarioPorId(idUsuario));
     }
 }

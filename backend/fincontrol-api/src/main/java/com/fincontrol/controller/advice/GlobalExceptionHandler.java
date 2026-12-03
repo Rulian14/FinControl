@@ -22,6 +22,7 @@ import com.fincontrol.exception.EmailJaRegistradoException;
 import com.fincontrol.exception.LimiteTelefoneCadastradosException;
 import com.fincontrol.exception.ResourceNotFoundException;
 import com.fincontrol.exception.TelefoneJaCadastradoException;
+import com.fincontrol.exception.UsuarioNaoEncontradoException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -141,7 +142,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemDetail);
     }
     
-    
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    public ResponseEntity<ProblemDetail> handleUsuarioNaoEncotrado(UsuarioNaoEncontradoException ex) {
+        
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+            HttpStatus.NOT_FOUND, ex.getMessage()
+        );
+        
+        problemDetail.setTitle("Usuário não encontrado");
+        problemDetail.setType(URI.create("https://api.fincontrol.com/errors/usuario-nao-encontrado"));
+        problemDetail.setProperty("timestamp", Instant.now());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
+    }
     
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> handleGeneralException(Exception ex) {

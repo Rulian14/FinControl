@@ -21,3 +21,8 @@ dist/
 # Logs
 /logs/
 *.log
+
+# Arquivos privados do Antigravity
+/AGENTS.md
+/docs/
+/.agents/

@@ -83,7 +83,7 @@ public class ReceitaService {
         Receita receita = receitaRepository
             .findByIdAndUsuarioId(id, idUsuarioAutenticado)
             .orElseThrow(() -> new ResourceNotFoundException(
-                    "Despesa não encontrada ou não pertence ao usuário."
+                    "Receita não encontrada ou não pertence ao usuário."
             ));
         receitaRepository.delete(receita);
     }

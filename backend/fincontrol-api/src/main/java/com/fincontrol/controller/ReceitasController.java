@@ -47,6 +47,7 @@ public class ReceitasController{
     @PutMapping("/{id}")
     public ResponseEntity<ReceitaResponseDTO> AtualizarReceita(
         @PathVariable Long id, 
+        @Valid
         @RequestBody ReceitaRequestDTO dto, 
         Authentication authentication){
              Long idUsuarioLogado = Long.parseLong(authentication.getName());

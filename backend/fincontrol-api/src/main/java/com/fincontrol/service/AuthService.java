@@ -13,6 +13,7 @@ import com.fincontrol.dto.auth.LoginDTO;
 import com.fincontrol.dto.auth.RegisterDTO;
 import com.fincontrol.dto.user.UserResponseDTO;
 import com.fincontrol.exception.EmailJaRegistradoException;
+import com.fincontrol.exception.UsuarioNaoEncontradoException;
 import com.fincontrol.model.TelefoneUsuario;
 import com.fincontrol.model.Usuario;
 import com.fincontrol.repository.TelefoneUserRepository;
@@ -56,20 +57,20 @@ public class AuthService {
 
     public AuthResponseDTO Login(LoginDTO dto){
         Usuario usuario = usuariorepository.findByEmail(dto.getEmail())
-                                                            .orElseThrow(() -> new BadCredentialsException("Crendecias invalidas"));
+                                                            .orElseThrow(() -> new BadCredentialsException("Credencias invalidas"));
 
         boolean senhaValida = passwordEncoder.matches(dto.getSenha(), usuario.getSenhaHash());
             if(!senhaValida){
-             throw new BadCredentialsException("Crendecias invalidas");
+             throw new BadCredentialsException("Credencias invalidas");
             }
         String token = jwtservice.gerarToken(usuario);
 
         return converterParaResponseDTO(token, usuario);
     }
     //arrumar dps
-    public UserResponseDTO obterUsuarioPorToken(Long idUsuario){
+    public UserResponseDTO obterUsuarioPorId(Long idUsuario){
         Usuario usuario = usuariorepository.findById(idUsuario)
-                                           .orElseThrow(() -> new RuntimeException("Usuário foi engolido pelo vazio."));
+                                           .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
                             
         return converterParaResponseDTO(usuario);
     }

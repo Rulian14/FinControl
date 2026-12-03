@@ -54,6 +54,7 @@ public class DespesasController {
     @PutMapping("/{id}")
     public ResponseEntity<DespesaResponseDTO> AtualizarDespesa(
         @PathVariable Long id,
+        @Valid
         @RequestBody DespesaRequestDTO dto,
         Authentication authentication){
             Long idUsuarioLogado = Long.parseLong(authentication.getName());

@@ -5,9 +5,12 @@ import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.Min;
@@ -28,8 +31,9 @@ public class Meta {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "id_usuario", nullable = false)
-    private Long idUsuario;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;
 
     @NotNull
     @Min(0)
@@ -51,8 +55,8 @@ public class Meta {
     @Column(name = "data_limite", nullable = false)
     private LocalDate dataLimite;
 
-    public Meta(Long idUsuario, BigDecimal valorObjetivo, BigDecimal valorContribuido, String nome, LocalDate dataLimite) {
-        this.idUsuario = idUsuario;
+    public Meta(Usuario usuario, BigDecimal valorObjetivo, BigDecimal valorContribuido, String nome, LocalDate dataLimite) {
+        this.usuario = usuario;
         this.valorObjetivo = valorObjetivo;
         this.valorContribuido = valorContribuido;
         this.nome = nome;

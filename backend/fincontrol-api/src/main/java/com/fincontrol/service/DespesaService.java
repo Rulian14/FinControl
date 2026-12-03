@@ -18,6 +18,7 @@ import com.fincontrol.dto.despesa.DespesaRequestDTO;
 import com.fincontrol.dto.despesa.DespesaResponseDTO;
 import com.fincontrol.dto.despesa.SugestaoAgendamentoDTO;
 import com.fincontrol.exception.AgendarDespesaPassadoException;
+import com.fincontrol.exception.CategoriaInvalidaException;
 import com.fincontrol.exception.ResourceNotFoundException;
 import com.fincontrol.model.Categoria;
 import com.fincontrol.model.Despesa;
@@ -280,7 +281,7 @@ public class DespesaService {
 
     private void verificarCategoria(Categoria categoria){
         if (!"DESPESA".equals(categoria.getTipo())) {
-            throw new IllegalArgumentException("Esta categoria pertence ao mundo das receitas, não pode ser usada em despesas.");
+            throw new CategoriaInvalidaException("Esta categoria pertence ao mundo das receitas, não pode ser usada em despesas.");
         }
     }
 
