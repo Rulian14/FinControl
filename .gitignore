@@ -17,3 +17,12 @@ target/
 # Web/Frontend
 node_modules/
 dist/
+
+# Logs
+/logs/
+*.log
+
+# Arquivos privados do Antigravity
+/AGENTS.md
+/docs/
+/.agents/
