@@ -26,3 +26,14 @@ dist/
 /AGENTS.md
 /docs/
 /.agents/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Spring configuration with local secrets
+**/application-local.properties
+
+# Docker
+**/postgres-data/

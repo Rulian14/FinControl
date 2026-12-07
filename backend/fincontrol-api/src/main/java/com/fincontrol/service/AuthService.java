@@ -93,8 +93,7 @@ public class AuthService {
                               .build();
     }
 
-    private AuthResponseDTO converterParaResponseDTO(String token, Usuario usuario){
-        List<TelefoneUsuario.telefoneProjection> telefones = telefoneUserRepository.findByUsuarioId(usuario.getId());  
+    private AuthResponseDTO converterParaResponseDTO(String token, Usuario usuario){  
         return AuthResponseDTO.builder()
                               .token(token)
                               .tipo("Bearer")

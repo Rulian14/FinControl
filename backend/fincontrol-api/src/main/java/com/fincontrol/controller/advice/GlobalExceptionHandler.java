@@ -28,8 +28,9 @@ import com.fincontrol.exception.UsuarioNaoEncontradoException;
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     
-     @ExceptionHandler(AgendarDespesaPassadoException.class)
-     public ResponseEntity<ProblemDetail> handleAgendarDespesaPassado(AgendarDespesaPassadoException ex) {
+
+    @ExceptionHandler(AgendarDespesaPassadoException.class)
+    public ResponseEntity<ProblemDetail> handleAgendarDespesaPassado(AgendarDespesaPassadoException ex) {
         
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
             HttpStatus.BAD_REQUEST, ex.getMessage()
