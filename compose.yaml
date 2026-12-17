@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:18
+    container_name: fincontrol-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: fincontrol
+      POSTGRES_USER: ${DB_USERNAME:?Defina DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - fincontrol_data:/var/lib/postgresql
+      - ./backend/fincontrol-api/schemas.sql:/docker-entrypoint-initdb.d/01-schemas.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d fincontrol"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  fincontrol_data:

@@ -1,19 +1,56 @@
-# Eclipse
+# === IDEs & Editores ===
+# VS Code
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+/out/
+
+# Eclipse / STS
 .metadata/
 .settings/
 .project
 .classpath
 .factorypath
+.apt_generated
+.springBeans
+.sts4-cache
 
-# VS Code
-.vscode/
-*.code-workspace
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
 
-# Build/Java
+# === Sistema Operacional ===
+.DS_Store
+Thumbs.db
+
+# === Build Java / Frontend ===
 bin/
 target/
 *.class
-
-# Web/Frontend
 node_modules/
 dist/
+
+# === Logs ===
+logs/
+*.log
+
+# === Arquivos privados do Antigravity ===
+/AGENTS.md
+/docs/
+/.agents/
+
+# === Variáveis de ambiente e segredos ===
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# === Docker / Volumes locais ===
+**/postgres-data/
